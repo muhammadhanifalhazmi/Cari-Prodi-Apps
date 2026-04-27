@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daya Tampung SNBP/SNBT 2026</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="brand-title">SNBP / SNBT</div>
+          <div class="brand-sub">Daya Tampung 2026</div>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('akademik')">PTN Akademik</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('vokasi')">PTN Vokasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="switchTab('kin')">PT Kedinasan</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-primary btn-sm px-3" href="https://snbp.bppp.kemdikbud.go.id/" target="_blank">
+              <i class="bi bi-box-arrow-up-right me-1"></i>Portal Resmi
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container-xl position-relative">
+      <div class="row align-items-center min-vh-hero">
+        <div class="col-lg-7">
+          <div class="hero-label animate-fade-up">📋 Data Resmi 2026</div>
+          <h1 class="hero-title animate-fade-up delay-1">Cari Kampus &amp;<br><span class="text-gradient">Program Studimu</span></h1>
+          <p class="hero-desc animate-fade-up delay-2">Eksplorasi daya tampung SNBP &amp; SNBT 2026 dari seluruh PTN di Indonesia. Data langsung dari sumber resmi.</p>
+          <div class="hero-search animate-fade-up delay-3">
+            <div class="search-box">
+              <i class="bi bi-search search-icon"></i>
+              <input type="text" id="heroSearch" class="form-control search-input" placeholder="Cari nama universitas, kota, atau provinsi..." />
+              <button class="btn btn-primary search-btn" onclick="doHeroSearch()">Cari</button>
+            </div>
+          </div>
+          <div class="hero-stats animate-fade-up delay-4">
+            <div class="hero-stat">
+              <span class="hero-stat-val">75</span>
+              <span class="hero-stat-label">PTN Akademik</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-val" id="heroStatProv">27</span>
+              <span class="hero-stat-label">Provinsi</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-val">Live</span>
+              <span class="hero-stat-label">Data Terkini</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+          <div class="hero-illustration">
+            <div class="illo-card illo-card-1">
+              <i class="bi bi-building-fill-check text-primary fs-4"></i>
+              <div>
+                <div class="fw-600 small">Universitas Gadjah Mada</div>
+                <div class="text-muted" style="font-size:12px">93 Program Studi</div>
+              </div>
+            </div>
+            <div class="illo-card illo-card-2">
+              <i class="bi bi-mortarboard text-success fs-4"></i>
+              <div>
+                <div class="fw-600 small">Institut Teknologi Bandung</div>
+                <div class="text-muted" style="font-size:12px">Jawa Barat</div>
+              </div>
+            </div>
+            <div class="illo-card illo-card-3">
+              <i class="bi bi-geo-alt-fill text-danger fs-4"></i>
+              <div>
+                <div class="fw-600 small">75 PTN Seluruh Indonesia</div>
+                <div class="text-muted" style="font-size:12px">Dari Aceh sampai Papua</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container-xl">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-icon bg-primary-soft"><i class="bi bi-building text-primary"></i></div>
+            <div>
+              <div class="stat-num">75</div>
+              <div class="stat-label">PTN Akademik</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-icon bg-success-soft"><i class="bi bi-diagram-3 text-success"></i></div>
+            <div>
+              <div class="stat-num" id="statProdi">1.000+</div>
+              <div class="stat-label">Program Studi</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-icon bg-warning-soft"><i class="bi bi-pin-map text-warning"></i></div>
+            <div>
+              <div class="stat-num" id="statProvCount">27</div>
+              <div class="stat-label">Provinsi</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-icon bg-danger-soft"><i class="bi bi-lightning-charge text-danger"></i></div>
+            <div>
+              <div class="stat-num">Live</div>
+              <div class="stat-label">Data Real-time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container-xl">
+
+      <!-- TAB NAVIGATION -->
+      <div class="section-tabs">
+        <button class="tab-pill active" id="tab-akademik" onclick="switchTab('akademik')">
+          <i class="bi bi-bank me-1"></i>PTN Akademik
+          <span class="tab-badge">75</span>
+        </button>
+        <button class="tab-pill" id="tab-vokasi" onclick="switchTab('vokasi')">
+          <i class="bi bi-tools me-1"></i>PTN Vokasi
+        </button>
+        <button class="tab-pill" id="tab-kin" onclick="switchTab('kin')">
+          <i class="bi bi-shield-check me-1"></i>PT Kedinasan
+        </button>
+        <button class="tab-pill" id="tab-stats" onclick="switchTab('stats')">
+          <i class="bi bi-bar-chart me-1"></i>Statistik
+        </button>
+      </div>
+
+      <!-- TAB: AKADEMIK -->
+      <div id="panel-akademik" class="tab-panel">
+        <!-- Filter Row -->
+        <div class="filter-row">
+          <div class="filter-search">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchAkademik" class="form-control" placeholder="Cari PTN..." oninput="filterList('akademik')" />
+          </div>
+          <select class="form-select filter-select" id="provFilter" onchange="filterList('akademik')">
+            <option value="">Semua Provinsi</option>
+          </select>
+          <div class="filter-count" id="filterCount">Menampilkan 75 PTN</div>
+        </div>
+
+        <!-- PTN Grid -->
+        <div id="ptnGrid" class="ptn-grid"></div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrap" id="paginationWrap"></div>
+      </div>
+
+      <!-- TAB: VOKASI -->
+      <div id="panel-vokasi" class="tab-panel d-none">
+        <div class="info-panel">
+          <div class="info-panel-icon"><i class="bi bi-tools"></i></div>
+          <div>
+            <h5 class="mb-1">PTN Vokasi</h5>
+            <p class="mb-3 text-muted">Data PTN Vokasi tersedia di sumber resmi. Klik tombol di bawah untuk melihat daftar lengkap.</p>
+            <a href="https://sidatagrun-public-1076756628210.asia-southeast2.run.app/ptn_sb.php?ptn=-2" target="_blank" class="btn btn-primary">
+              <i class="bi bi-box-arrow-up-right me-2"></i>Lihat Daftar PTN Vokasi
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: KIN -->
+      <div id="panel-kin" class="tab-panel d-none">
+        <div class="info-panel">
+          <div class="info-panel-icon"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <h5 class="mb-1">Perguruan Tinggi Kedinasan</h5>
+            <p class="mb-3 text-muted">Data PT Kedinasan tersedia di sumber resmi. Klik tombol di bawah untuk melihat daftar lengkap.</p>
+            <a href="https://sidatagrun-public-1076756628210.asia-southeast2.run.app/ptn_sb.php?ptn=-3" target="_blank" class="btn btn-primary">
+              <i class="bi bi-box-arrow-up-right me-2"></i>Lihat Daftar PT Kedinasan
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: STATISTIK -->
+      <div id="panel-stats" class="tab-panel d-none">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <h6 class="chart-card-title"><i class="bi bi-bar-chart me-2"></i>Jumlah PTN per Provinsi (Top 15)</h6>
+              </div>
+              <div class="chart-body">
+                <canvas id="chartProv" role="img" aria-label="Bar chart jumlah PTN per provinsi"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="chart-card h-100">
+              <div class="chart-card-header">
+                <h6 class="chart-card-title"><i class="bi bi-pie-chart me-2"></i>Sebaran per Pulau</h6>
+              </div>
+              <div class="chart-body">
+                <canvas id="chartPulau" role="img" aria-label="Pie chart sebaran PTN per pulau"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <h6 class="chart-card-title"><i class="bi bi-grid me-2"></i>Distribusi Lengkap per Provinsi</h6>
+              </div>
+              <div id="provDistribution" class="prov-distribution"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PRODI MODAL -->
+  <div class="modal fade" id="prodiModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <h5 class="modal-title fw-600" id="modalTitle">Program Studi</h5>
+            <p class="text-muted small mb-0" id="modalSubtitle"></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalSearchWrap" class="mb-3">
+            <div class="filter-search">
+              <i class="bi bi-search"></i>
+              <input type="text" id="modalSearch" class="form-control" placeholder="Cari program studi..." oninput="filterProdi()" />
+            </div>
+          </div>
+          <div id="modalContent">
+            <div class="text-center py-5">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="text-muted mt-3 mb-0">Mengambil data program studi...</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <small class="text-muted me-auto" id="modalFooterInfo"></small>
+          <a id="modalSourceLink" href="#" target="_blank" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Sumber Resmi
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container-xl">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="brand-icon brand-icon-sm"><i class="bi bi-mortarboard-fill"></i></div>
+            <span class="fw-600">SNBP / SNBT 2026</span>
+          </div>
+          <p class="footer-desc">Dashboard tidak resmi. Data bersumber dari<br>
+            <a href="https://sidatagrun-public-1076756628210.asia-southeast2.run.app/ptn_sb.php" target="_blank">sidatagrun-public (SNBP 2026)</a>
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="footer-desc mb-0">Dibuat untuk memudahkan pencarian informasi PTN &amp; Program Studi SNBP/SNBT 2026.</p>
+          <p class="footer-desc mt-1 mb-0" style="font-size:11px;opacity:.5;">Selalu cek sumber resmi untuk informasi terbaru.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
