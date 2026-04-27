@@ -408,6 +408,16 @@ body {
   border-radius: 20px; border: 1px solid rgba(37,99,235,.15);
 }
 
+/* ---- PRODI RESULTS SECTION ---- */
+.prodi-result-section {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 20px; margin-top: 24px;
+}
+.prodi-result-title {
+  font-size: 16px; font-weight: 600; color: var(--text-main);
+  margin-bottom: 16px;
+}
+
 .modal-error {
   text-align: center; padding: 40px 20px;
 }

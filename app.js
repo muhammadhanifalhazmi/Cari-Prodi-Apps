@@ -221,6 +221,13 @@ function filterList(tab) {
 
   currentPage = 1;
   renderGrid();
+  
+  // Search prodi jika query ada
+  if (q && q.length > 0) {
+    searchProdi(q);
+  } else {
+    hideProdiResults();
+  }
 }
 
 /* ---- RENDER GRID ---- */
@@ -310,6 +317,90 @@ function gotoPage(p) {
   currentPage = p;
   renderGrid();
   document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---- PRODI SEARCH ---- */
+async function searchProdi(query) {
+  const prodiResultsSection = document.getElementById('prodiResultsSection');
+  const resultsBody = document.getElementById('prodiResultsBody');
+  
+  // Reset hasil
+  resultsBody.innerHTML = `
+    <tr>
+      <td colspan="4" style="text-align: center; padding: 20px;">
+        <div class="spinner-border spinner-border-sm text-primary" role="status" style="margin-right: 8px;"></div>
+        <span class="text-muted">Mencari program studi...</span>
+      </td>
+    </tr>`;
+  prodiResultsSection.classList.remove('d-none');
+  
+  let allProdiMatches = [];
+  
+  // Fetch prodi untuk setiap PTN di filteredData
+  for (const ptn of filteredData) {
+    const prodiList = await getProdiMatches(ptn.kode, ptn.nama, query);
+    allProdiMatches = allProdiMatches.concat(prodiList);
+  }
+  
+  // Render results
+  if (allProdiMatches.length === 0) {
+    resultsBody.innerHTML = `
+      <tr>
+        <td colspan="4" style="text-align: center; padding: 20px; color: var(--text-light);">
+          Tidak ada program studi yang cocok dengan pencarian Anda.
+        </td>
+      </tr>`;
+  } else {
+    resultsBody.innerHTML = allProdiMatches.map(p => `
+      <tr>
+        <td>${escHtml(p.nama)}</td>
+        <td>${p.jenisPill}</td>
+        <td>${escHtml(p.ptnNama)}</td>
+        <td>
+          <span class="kuota-chip">${p.kuota}</span>
+        </td>
+      </tr>
+    `).join('');
+  }
+}
+
+async function getProdiMatches(ptnKode, ptnNama, query) {
+  try {
+    let prodiData = prodiCache[ptnKode];
+    
+    // Jika belum di-cache, fetch terlebih dahulu
+    if (prodiData === undefined) {
+      const url = `${CORS_PROXY}${encodeURIComponent(BASE_URL + '?ptn=' + ptnKode)}`;
+      const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const html = await resp.text();
+      prodiData = parseProdi(html);
+      prodiCache[ptnKode] = prodiData;
+    }
+    
+    if (!prodiData) return [];
+    
+    // Filter prodi berdasarkan query
+    const matches = prodiData.filter(p => 
+      p.nama.toLowerCase().includes(query.toLowerCase())
+    );
+    
+    // Tambahkan nama PTN ke setiap match
+    return matches.map(p => ({
+      nama: p.nama,
+      jenis: p.jenis,
+      jenisPill: getJenisPill(p.jenis),
+      kuota: p.kuota,
+      ptnNama: ptnNama
+    }));
+  } catch (err) {
+    console.warn(`Failed to fetch prodi for ${ptnKode}:`, err);
+    return [];
+  }
+}
+
+function hideProdiResults() {
+  document.getElementById('prodiResultsSection').classList.add('d-none');
 }
 
 /* ---- TAB SWITCH ---- */

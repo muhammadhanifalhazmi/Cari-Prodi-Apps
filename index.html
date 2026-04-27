@@ -183,7 +183,7 @@
         <div class="filter-row">
           <div class="filter-search">
             <i class="bi bi-search"></i>
-            <input type="text" id="searchAkademik" class="form-control" placeholder="Cari PTN..." oninput="filterList('akademik')" />
+            <input type="text" id="searchAkademik" class="form-control" placeholder="Cari PTN, Program Studi..." oninput="filterList('akademik')" />
           </div>
           <select class="form-select filter-select" id="provFilter" onchange="filterList('akademik')">
             <option value="">Semua Provinsi</option>
@@ -193,6 +193,24 @@
 
         <!-- PTN Grid -->
         <div id="ptnGrid" class="ptn-grid"></div>
+
+        <!-- Prodi Results -->
+        <div id="prodiResultsSection" class="prodi-result-section d-none">
+          <h5 class="prodi-result-title">Hasil Program Studi</h5>
+          <div class="table-responsive">
+            <table class="prodi-table" id="prodiResultsTable">
+              <thead>
+                <tr>
+                  <th>Program Studi</th>
+                  <th>Jenjang</th>
+                  <th>Nama Kampus</th>
+                  <th>Daya Tampung 2026</th>
+                </tr>
+              </thead>
+              <tbody id="prodiResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- Pagination -->
         <div class="pagination-wrap" id="paginationWrap"></div>
